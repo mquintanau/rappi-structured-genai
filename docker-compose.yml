@@ -1,0 +1,26 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rappi-ops-intelligence
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env                      # GEMINI_API_KEY y GEMINI_MODEL
+    volumes:
+      # Persiste la base de datos SQLite entre reinicios del contenedor.
+      # El Excel (rappi_ops.xlsx) ya va copiado en la imagen.
+      - rappi_db:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  rappi_db:
+    driver: local

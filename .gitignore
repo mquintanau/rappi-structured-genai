@@ -1,0 +1,8 @@
+.venv/
+data/rappi_ops.db
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+dist/
+.DS_Store

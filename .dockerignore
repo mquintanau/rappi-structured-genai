@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Datos generados (se reconstruyen en startup)
+data/rappi_ops.db
+
+# Entorno local
+.env
+.env.local
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Docs y archivos innecesarios en la imagen
+docs/
+*.docx
+README.md
+CLAUDE.md
+
+# Tests
+tests/
+
+# Git
+.git/
+.gitignore
